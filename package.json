@@ -9,6 +9,8 @@
     "test:api": "node node_modules/@playwright/test/cli.js test tests/login.api.spec.ts",
     "test:dev": "node node_modules/@playwright/test/cli.js test tests/login.dev.spec.ts",
     "test:dev:headed": "node node_modules/@playwright/test/cli.js test tests/login.dev.spec.ts --headed",
+    "test:shipping": "node node_modules/@playwright/test/cli.js test tests/shipping.spec.ts",
+    "test:shipping:headed": "node node_modules/@playwright/test/cli.js test tests/shipping.spec.ts --headed",
     "test:all": "node node_modules/@playwright/test/cli.js test",
     "show-report": "node node_modules/@playwright/test/cli.js show-report"
   },

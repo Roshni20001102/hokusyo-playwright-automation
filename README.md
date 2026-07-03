@@ -17,6 +17,9 @@ This project contains Playwright automation scripts to test the magic link login
 3. Since SES (email sending) is disabled on development, the magic link is rendered directly on the page inside a yellow box.
 4. The script extracts the magic link directly from the page DOM (no IMAP connection needed), navigates to it, and verifies successful redirection to the `/admin` dashboard.
 
+### 3. Shipping List — Dev Environment (`tests/shipping.spec.ts`)
+This test suite covers **38 distinct test cases** (`SL-001` through `SL-038`) validating the shipping list display, keyword searches, dropdown filter combinations, validation alerts, and date filter boundaries. It operates on the live dev environment database.
+
 ---
 
 ## Installation
@@ -55,7 +58,9 @@ To bypass the Windows command shell ampersand path bug (caused by spaces or `&` 
 | `npm run test:api` | Run the staging API-level login tests (no browser needed) |
 | `npm run test:dev` | Run the dev browser-based magic link login test (headless) |
 | `npm run test:dev:headed` | Run the dev browser login test in headed mode |
-| `npm run test:all` | Run all tests (staging, dev, and API) |
+| `npm run test:shipping` | Run all 38 shipping list filter/sort tests (headless) |
+| `npm run test:shipping:headed` | Run the shipping list tests in headed mode |
+| `npm run test:all` | Run all tests (staging, dev, shipping, and API) |
 | `npm run show-report` | Open the last HTML test report |
 
 ---
@@ -66,8 +71,9 @@ To bypass the Windows command shell ampersand path bug (caused by spaces or `&` 
 .
 ├── tests/
 │   ├── login.spec.ts          # Staging browser-based end-to-end test
-│   ├── login.dev.spec.ts      # Dev browser-based end-to-end test (directly reads magic link from page)
-│   └── login.api.spec.ts      # Staging API-level tests (no browser)
+│   ├── login.dev.spec.ts      # Dev browser-based end-to-end test
+│   ├── login.api.spec.ts      # Staging API-level tests (no browser)
+│   └── shipping.spec.ts       # Dev Shipping List filter and sort tests (SL-001 - SL-038)
 ├── helpers/
 │   └── email-helper.ts        # IMAP client to poll for magic link emails
 ├── playwright.config.ts       # Playwright configuration
